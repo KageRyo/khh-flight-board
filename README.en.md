@@ -29,9 +29,9 @@ The interface uses Traditional Chinese, with English flight headings and passeng
 
 This is an unofficial project using public data from Kaohsiung International Airport. Confirm travel information with the airport or your airline.
 
-The hosted site uses GitHub Actions to fetch snapshots on a schedule. **Scheduled runs can be delayed:** check the retrieval time in the page footer. The page checks for snapshots every 60 seconds and warns when data is more than 15 minutes old. Retrieval time is not the airport's update time, and the source does not include flight dates.
+The hosted site uses GitHub Actions to fetch snapshots on a schedule. **Scheduled runs can be delayed:** the page footer shows when this site fetched the snapshot. The page checks for snapshots every 60 seconds and warns when data is more than 15 minutes old. The airport data does not include its own update time or flight dates.
 
-The Data check badge shows the latest scheduled check result, not live data health. [Sources, caching, and deployment (Chinese)](docs/data.md)
+The Data check badge shows the latest scheduled check result. [Sources, caching, and deployment (Chinese)](docs/data.md)
 
 ## Run locally
 
