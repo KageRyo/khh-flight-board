@@ -152,6 +152,6 @@ $('share').addEventListener('click',async()=>{
 });
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{cacheWarning='全螢幕無法啟動，可使用 F11';renderStatus();}});
 document.addEventListener('fullscreenchange',render);window.addEventListener('resize',render);window.addEventListener('online',refresh);window.addEventListener('offline',()=>{problem='瀏覽器已離線';renderStatus();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastRotation=Date.now();refresh();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastRotation=Date.now();void refresh();}});
 function tick(){const now=new Date();$('clock').textContent=clockFormat.format(now);$('date').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'2-digit',day:'2-digit'}).format(now)+' UTC+8';renderStatus();if(rotating&&!loading&&!document.hidden&&!['INPUT','SELECT'].includes(document.activeElement.tagName)&&Date.now()-lastRotation>=18000)advance();}
 savePreferences();restore();void refresh();tick();setInterval(tick,1000);
