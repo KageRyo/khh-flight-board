@@ -27,12 +27,15 @@ jobs:
         continue-on-error: true
         run: npm run check:freshness
       - name: Recover outdated or unavailable snapshots
+        id: recovery
         if: steps.freshness.outcome == 'failure'
         run: node scripts/recover-published-data.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Report unhealthy snapshots
-        if: steps.freshness.outcome == 'failure'
+      # GitHub runs the publish schedule hours late, so outdated data is normal here.
+      # A started recovery checks its own result; only fail when recovery did not help.
+      - name: Report snapshots that recovery did not fix
+        if: steps.recovery.outputs.action == 'cooldown'
         run: |
-          echo "Published snapshots are unhealthy. See the recovery step; recovery publications verify snapshots after deployment." >> "$GITHUB_STEP_SUMMARY"
+          echo "Published snapshots are still unhealthy after a recovery in the last 30 minutes." >> "$GITHUB_STEP_SUMMARY"
           exit 1
