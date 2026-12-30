@@ -1,3 +1,4 @@
+import { appendFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -29,7 +30,9 @@ export async function recoverPublishedData({ repository, token, now = Date.now, 
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
-    console.log(JSON.stringify(await recoverPublishedData({ repository: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN }), null, 2));
+    const result = await recoverPublishedData({ repository: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN });
+    console.log(JSON.stringify(result, null, 2));
+    if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `action=${result.action}\n`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
